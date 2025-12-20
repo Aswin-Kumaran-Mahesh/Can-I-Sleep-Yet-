@@ -6,14 +6,16 @@ import SleepBuddyBig from "./components/SleepBuddyBig";
 import { DRINKS, DrinkOption } from "../lib/caffeine";
 import { clamp, remainingCaffeineMg, riskLabel, hoursUntilBelow } from "../lib/caffeineMath";
 
-const springTap = { type: "spring", stiffness: 550, damping: 32 };
+const springTap = { type: "spring", stiffness: 550, damping: 32 } as const;
+
 
 const fadeUp = {
   initial: { opacity: 0, y: 10 },
   animate: { opacity: 1, y: 0 },
   exit: { opacity: 0, y: 10 },
-  transition: { duration: 0.22, ease: "easeOut" },
-};
+  transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] }, // easeOut-ish
+} as const;
+
 
 function toLocalDatetimeInputValue(d: Date) {
   const pad = (n: number) => String(n).padStart(2, "0");

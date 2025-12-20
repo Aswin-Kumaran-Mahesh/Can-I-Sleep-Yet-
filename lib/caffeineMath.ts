@@ -7,11 +7,19 @@ export function remainingCaffeineMg(initialMg: number, hoursPassed: number, half
   return Math.max(0, mg);
 }
 
-export function riskLabel(remainingMg: number) {
-  if (remainingMg < 30) return { label: "Safe 😴", tone: "good" as const };
-  if (remainingMg < 80) return { label: "Risky 😐", tone: "meh" as const };
-  return { label: "Don’t do it 😵‍💫", tone: "bad" as const };
+export function riskLabel(
+  remainingMg: number,
+  safeThresholdMg: number = 30
+): { tone: "good" | "meh" | "bad"; label: string } {
+  if (remainingMg <= safeThresholdMg) {
+    return { tone: "good", label: "Safe. Go sleep." };
+  }
+  if (remainingMg <= safeThresholdMg * 2) {
+    return { tone: "meh", label: "Kinda safe-ish." };
+  }
+  return { tone: "bad", label: "Not safe. You’re cooked." };
 }
+
 
 export function hoursUntilBelow(initialMg: number, targetMg: number, halfLifeHours = 5.5) {
   if (initialMg <= targetMg) return 0;
